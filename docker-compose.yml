@@ -19,10 +19,7 @@ services:
       start_period: 10s
 
   api:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    image: devtrack-backend:1.0
+    image: ghcr.io/saheba-bagwan/devtrack-backend:latest
     container_name: devtrack-api
     restart: unless-stopped
     environment:
@@ -37,10 +34,7 @@ services:
       - devtrack-network
 
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    image: devtrack-frontend:1.0
+    image: ghcr.io/saheba-bagwan/devtrack-frontend:latest
     container_name: devtrack-frontend
     restart: unless-stopped
     ports:
